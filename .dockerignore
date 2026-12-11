@@ -1,0 +1,14 @@
+# Never copied into an image
+.env
+.git
+.devcontainer
+output/
+db/
+break-fix/
+__pycache__/
+*.pyc
+tests/
+requirements-dev.txt
+pytest.ini
+.github/
+.pytest_cache/

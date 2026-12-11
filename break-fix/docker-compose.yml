@@ -1,0 +1,31 @@
+# Break-fix: this set-up has three faults. Find and fix them.
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - ../db/init:/docker-entrypoint-initdb.d:ro   # Pagila loads from here, the first time only
+      - pgdata:/var/lib/postgresql/data           # the database's files live in a named volume
+    healthcheck:
+      # Healthy once Postgres accepts connections over the network, i.e. after Pagila has loaded
+      test: ["CMD-SHELL", "pg_isready -h localhost -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+
+  pipeline:
+    build: .
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./output:/app/output
+
+volumes:
+  pgdata:

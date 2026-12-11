@@ -1,0 +1,9 @@
+# Never copied into an image
+.env
+.git
+.devcontainer
+output/
+db/
+break-fix/
+__pycache__/
+*.pyc
